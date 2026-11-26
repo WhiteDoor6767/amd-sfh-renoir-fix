@@ -1,4 +1,4 @@
-From: Your Name <your.email@example.com>
+From: Gururaj Naik <gururajnaik166@gmail.com>
 Date: Sat, 14 Nov 2026 02:40:02 +0000
 Subject: [PATCH 3/4] HID: amd_sfh: Enable interrupts by default for Renoir hardware
 
@@ -8,7 +8,7 @@ commands sent to the firmware time out with wait_response errors.
 
 Default intr_disable to false matching Bugzilla #218104.
 
-Signed-off-by: Your Name <your.email@example.com>
+Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
 ---
  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

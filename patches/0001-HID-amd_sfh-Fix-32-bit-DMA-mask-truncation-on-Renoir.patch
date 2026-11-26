@@ -1,4 +1,4 @@
-From: Your Name <your.email@example.com>
+From: Gururaj Naik <gururajnaik166@gmail.com>
 Date: Sat, 14 Nov 2026 02:40:00 +0000
 Subject: [PATCH 1/4] HID: amd_sfh: Fix 32-bit DMA mask truncation on Renoir MP2
 
@@ -12,7 +12,7 @@ hardware memory corruption faults and bad swap offset panics.
 Restricting the DMA mask to DMA_BIT_MASK(32) ensures all DMA allocations
 remain in the 32-bit physical address space, restoring stability.
 
-Signed-off-by: Your Name <your.email@example.com>
+Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
 ---
  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

@@ -35,7 +35,7 @@ This repository provides:
 Clone the repository and run the installer:
 
 ```bash
-git clone https://github.com/<your-username>/amd-sfh-renoir-fix.git
+git clone https://github.com/WhiteDoor6767/amd-sfh-renoir-fix.git
 cd amd-sfh-renoir-fix
 chmod +x install.sh
 ./install.sh
@@ -94,11 +94,11 @@ hl.config({
 
 ##  Upstream Kernel Submission
 
-The `patches/` directory contains clean, atomic patches formatted for submission to the Linux Kernel Mailing List (`linux-input@vger.kernel.org`):
-- `0001-HID-amd_sfh-Fix-32-bit-DMA-mask-truncation-on-Renoir.patch`
-- `0002-HID-amd_sfh-Route-HID-reports-using-node_type-in-work-handler.patch`
-- `0003-HID-amd_sfh-Enable-interrupts-by-default-for-Renoir-hardware.patch`
-- `0004-HID-amd_sfh-Add-DMI-quirk-for-Dell-Inspiron-7405-2-in-1.patch`
+The patch series has been submitted to the Linux Kernel Mailing List (`linux-input@vger.kernel.org`) and is archived on [lore.kernel.org](https://lore.kernel.org/linux-input/):
+- `[PATCH 1/4] HID: amd_sfh: Fix 32-bit DMA mask truncation on Renoir MP2`
+- `[PATCH 2/4] HID: amd_sfh: Route HID reports using node_type in work handler`
+- `[PATCH 3/4] HID: amd_sfh: Enable interrupts by default for Renoir hardware`
+- `[PATCH 4/4] HID: amd_sfh: Add DMI quirk for Dell Inspiron 7405 2-in-1`
 
 ---
 

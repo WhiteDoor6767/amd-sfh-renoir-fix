@@ -1,11 +1,11 @@
-From: Your Name <your.email@example.com>
+From: Gururaj Naik <gururajnaik166@gmail.com>
 Date: Sat, 14 Nov 2026 02:40:03 +0000
 Subject: [PATCH 4/4] HID: amd_sfh: Add DMI quirk for Dell Inspiron 7405 2-in-1
 
 Add DMI matching for Dell Inspiron 7405 2n1 convertible laptop
 to ensure the MP2 sensor fusion hub is properly detected and initialized.
 
-Signed-off-by: Your Name <your.email@example.com>
+Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
 ---
  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 7 +++++++
  1 file changed, 7 insertions(+)

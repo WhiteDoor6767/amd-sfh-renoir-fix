@@ -1,4 +1,4 @@
-From: Your Name <your.email@example.com>
+From: Gururaj Naik <gururajnaik166@gmail.com>
 Date: Sat, 14 Nov 2026 02:40:01 +0000
 Subject: [PATCH 2/4] HID: amd_sfh: Route HID reports using node_type in work handler
 
@@ -17,7 +17,7 @@ rejected the packet with -EINVAL, effectively dropping all motion reports.
 Pass the actual node_type from the request node to hid_input_report() so
 feature and input reports are dispatched with their correct report types.
 
-Signed-off-by: Your Name <your.email@example.com>
+Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
 ---
  drivers/hid/amd-sfh-hid/amd_sfh_client.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
