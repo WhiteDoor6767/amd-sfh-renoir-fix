@@ -21,10 +21,10 @@ This repository provides:
 ---
 
 ##  Tested Hardware
-- **Device:** Dell Inspiron 7405 2-in-1 (AMD Ryzen 4500U / 4700U Renoir)
+- **Device:** Dell Inspiron 7405 2-in-1 (AMD Ryzen 7 4700U Renoir)
 - **OS:** Arch Linux (Kernel 7.2.x / 6.x)
 - **Compositor:** Hyprland (0.56.x with Lua configuration)
-- **Sensors Detected:** Accelerometer (`accel_3d`), Gyroscope, Magnetometer, ALS
+- **Sensors Detected:** Accelerometer (`accel_3d`), Gyroscope (`gyro_3d`), Magnetometer (`magn_3d`), Operating-Mode (`op_idx`)
 
 *Should also work on HP Envy x360 (Renoir) and Lenovo Yoga 6 (Renoir) convertible laptops.*
 
@@ -94,11 +94,12 @@ hl.config({
 
 ##  Upstream Kernel Submission
 
-The patch series has been submitted to the Linux Kernel Mailing List (`linux-input@vger.kernel.org`) and is archived on [lore.kernel.org](https://lore.kernel.org/linux-input/):
-- `[PATCH 1/4] HID: amd_sfh: Fix 32-bit DMA mask truncation on Renoir MP2`
-- `[PATCH 2/4] HID: amd_sfh: Route HID reports using node_type in work handler`
-- `[PATCH 3/4] HID: amd_sfh: Enable interrupts by default for Renoir hardware`
-- `[PATCH 4/4] HID: amd_sfh: Add DMI quirk for Dell Inspiron 7405 2-in-1`
+The clean `v2` patch series (rebased on `hid.git#for-next`, as the `node_type` HID report routing fix is already queued in `for-7.4/amd_sfh`) is archived in `patches/`:
+- `[PATCH v2 0/2] HID: amd_sfh: Fix MP2 DMA mask and add Dell Inspiron 7405 quirk`
+- `[PATCH v2 1/2] HID: amd_sfh: Limit DMA mask to 32 bits on pre-SFH1.1 MP2`
+- `[PATCH v2 2/2] HID: amd_sfh: Add DMI quirk for Dell Inspiron 7405 2-in-1`
+
+Archived on [lore.kernel.org/linux-input](https://lore.kernel.org/linux-input/?q=gururajnaik166%40gmail.com).
 
 ---
 

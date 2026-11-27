@@ -38,7 +38,7 @@ static int sensor_mask_override = -1;
 module_param_named(sensor_mask, sensor_mask_override, int, 0444);
 MODULE_PARM_DESC(sensor_mask, "override the detected sensors mask");
 
-static bool intr_disable = false;
+static bool intr_disable = true;
 
 static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_sts)
 {
@@ -50,9 +50,6 @@ static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_
 				(cmd_resp.response_v2.response == sensor_sts &&
 				cmd_resp.response_v2.status == 0 && (sid == 0xff ||
 				cmd_resp.response_v2.sensor_id == sid)), 500, 3000000);
-	pr_info("amd_sfh: wait_response sid=0x%x expected=0x%x ret=%d resp=0x%08x (status=%d, resp=%d, sid=%d)\n",
-		sid, sensor_sts, ret, cmd_resp.resp,
-		cmd_resp.response_v2.status, cmd_resp.response_v2.response, cmd_resp.response_v2.sensor_id);
 	if (!ret)
 		return cmd_resp.response_v2.response;
 
@@ -72,9 +69,6 @@ static void amd_start_sensor_v2(struct amd_mp2_dev *privdata, struct amd_mp2_sen
 
 	if (info.sensor_idx == als_idx)
 		cmd_base.cmd_v2.mem_type = USE_C2P_REG;
-
-	pr_info("amd_sfh: start_sensor_v2 sid=%d intr_disable=%d dma=0x%llx cmd=0x%08x\n",
-		info.sensor_idx, intr_disable, (u64)info.dma_address, cmd_base.ul);
 
 	writeq(info.dma_address, privdata->mmio + AMD_C2P_MSG1);
 	writel(cmd_base.ul, privdata->mmio + AMD_C2P_MSG0);
@@ -123,7 +117,6 @@ void amd_sfh_clear_intr(struct amd_mp2_dev *privdata)
 
 static irqreturn_t amd_sfh_irq_handler(int irq, void *data)
 {
-	pr_info("amd_sfh: irq handler fired!\n");
 	amd_sfh_clear_intr(data);
 
 	return IRQ_HANDLED;
@@ -148,9 +141,6 @@ int amd_sfh_irq_init_v2(struct amd_mp2_dev *privdata)
 
 static int amd_sfh_dis_sts_v2(struct amd_mp2_dev *privdata)
 {
-	if (sensor_mask_override >= 0)
-		return 1;
-
 	return (readl(privdata->mmio + AMD_P2C_MSG(1)) &
 		      SENSOR_DISCOVERY_STATUS_MASK) >> SENSOR_DISCOVERY_STATUS_SHIFT;
 }
@@ -215,12 +205,6 @@ static const struct dmi_system_id dmi_sensor_mask_overrides[] = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "HP ENVY x360 Convertible 15-cp0xxx"),
 		},
 		.driver_data = (void *)(ACEL_EN | MAGNO_EN),
-	},
-	{
-		.matches = {
-			DMI_MATCH(DMI_PRODUCT_NAME, "Inspiron 7405 2n1"),
-		},
-		.driver_data = (void *)(ACEL_EN),
 	},
 	{ }
 };
@@ -333,6 +317,13 @@ static const struct dmi_system_id dmi_sfh_table[] = {
 		.matches = {
 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
 			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook x360 435 G7"),
+		},
+	},
+	{
+		.callback = mp2_disable_intr,
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Inspiron 7405 2n1"),
 		},
 	},
 	{}
@@ -475,7 +466,8 @@ static int amd_mp2_pci_probe(struct pci_dev *pdev, const struct pci_device_id *i
 
 	privdata->mmio = pcim_iomap_table(pdev)[2];
 	pci_set_master(pdev);
-	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+	rc = dma_set_mask_and_coherent(&pdev->dev,
+				       id->driver_data ? DMA_BIT_MASK(64) : DMA_BIT_MASK(32));
 	if (rc) {
 		dev_err(&pdev->dev, "failed to set DMA mask\n");
 		return rc;
